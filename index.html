@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ryan's digital forge</title>
+    <style>
+        /* === THE AESTHETIC === */
+        body {
+            /* The exact gradient from the meme: Magenta -> Blue -> Cyan -> Green -> Yellow */
+            background: linear-gradient(135deg, #ff00ff 0%, #0000ff 25%, #00ffff 50%, #00ff00 75%, #ffff00 100%);
+            background-attachment: fixed;
+            font-family: "Comic Sans MS", "Chalkboard SE", Comic Sans, cursive;
+            color: #000000;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 0px white, -2px -2px 0px white, 2px -2px 0px white, -2px 2px 0px white;
+        }
+
+        /* === THE MINT UX (POORLY CROPPED JPEG VIBE) === */
+        .project-card {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 100%;
+            max-width: 800px;
+            box-sizing: border-box;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+            border: 3px solid black;
+            border-radius: 0px;
+            line-height: 1.6;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 2px solid black;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .project-title {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* The Live Demo Button */
+        .demo-btn {
+            background-color: #0000ff;
+            color: #ffffff;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid black;
+            box-shadow: 3px 3px 0px black;
+        }
+
+        .demo-btn:hover {
+            background-color: #00ff00;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        /* The PDF Button */
+        .pdf-btn {
+            background-color: #ff00ff;
+            color: #ffffff;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px dashed black;
+            box-shadow: 3px 3px 0px black;
+        }
+
+        .pdf-btn:hover {
+            background-color: #ffff00;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        /* === SEAMLESS DROPDOWN INTEGRATION === */
+        details {
+            background: #e0e0e0;
+            padding: 10px;
+            border: 2px solid black;
+            margin-top: 20px;
+        }
+
+        summary {
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 5px;
+            background: #ffffff;
+            border: 2px dotted black;
+        }
+
+        summary:hover {
+            background: #00ffff;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .tag {
+            background: #000000;
+            color: #00ff00; /* Hacker green text */
+            padding: 5px 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: 1px solid #00ff00;
+        }
+
+        /* === MOBILE RESPONSIVENESS === */
+        @media (max-width: 600px) {
+            .project-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .button-group {
+                justify-content: center;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ryan's digital forge</h1>
+
+    <div class="project-card">
+        <div class="project-header">
+            <h2 class="project-title">project: kintsugi</h2>
+            <div class="button-group">
+                <a href="http://codename-kintsugi.streamlit.app/" target="_blank" class="demo-btn">live demo</a>
+                <a href="kintsugi_presentation.pdf" target="_blank" class="pdf-btn">📄 view presentation (pdf)</a>
+            </div>
+        </div>
+
+        <p><strong>what is it?</strong> Shredded Document Reconstruction via Pairwise Seam Classification. Basically, it pieces back together shredded documents using AI so you don't have to.</p>
+
+        <p><strong>accuracy:</strong> 82.7% </p>
+
+        <div class="tech-tags">
+            <span class="tag">pytorch</span>
+            <span class="tag">streamlit</span>
+            <span class="tag">opencv</span>
+            <span class="tag">resnet-18</span>
+            <span class="tag">huggingface</span>
+        </div>
+
+        <details>
+            <summary>click for the deep-dive nerd stats</summary>
+
+            <h3>the tech stack</h3>
+            <ul>
+                <li><strong>Libraries:</strong> PyTorch, Streamlit, OpenCV, NumPy, Plotly, Matplotlib, Seaborn, HuggingFace, Pillow, PDF2Image/Poppler.</li>
+                <li><strong>Hardware:</strong> Rented from Vast.ai. 2x RTX 3070, AMD EPYC 7B12 64-Core Processor, 128 GB of DDR4 RAM. Navigated via terminal SSH and FileZilla.</li>
+            </ul>
+
+            <h3>the model: SeamResNet</h3>
+            <ul>
+                <li><strong>Architecture:</strong> ResNet-18 backbone initialized with ImageNet weights, giving access to low-level feature extractors. Classification uses a Custom Dense Block.</li>
+                <li><strong>Early Fusion:</strong> Input data is combined at the earliest stage, meaning the receptive field convolution filter directly covers both strips simultaneously to detect micro-texture spatial coherence.</li>
+                <li><strong>Adversarial Training:</strong> Uses Hard Negative Mining to create spatially inaccurate but semantically similar data. This forces the loss function to penalize the smallest alignment errors, making it robust against translation invariance.</li>
+            </ul>
+
+            <h3>the data</h3>
+            <ul>
+                <li>Streamed real-time from the RVL-CDIP dataset via Hugging Face.</li>
+                <li><strong>400,000 images</strong> (320k train, 40k val/test) split across 16 categories like forms, emails, and invoices.</li>
+                <li>Total size: ~35GB.</li>
+            </ul>
+
+            <h3>limitations</h3>
+            <ul>
+                <li>Currently limited strictly to vertical strip-cut documents.</li>
+                <li>The Multi-start Greedy Heuristic algorithm is a bottleneck and not guaranteed to find the absolute optimal sequence.</li>
+                <li>Sensitive to heavy colors or photographs, but a quick grayscale preprocessing step completely fixes performance for standard, lightly colored documents.</li>
+            </ul>
+        </details>
+    </div>
+
+</body>
+</html>
